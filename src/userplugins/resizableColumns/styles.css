@@ -1,0 +1,66 @@
+/*
+ * ResizableColumns styles
+ * Styles for the Search column resize handle & unlocked sidebar layouts
+ */
+
+.vc-search-resize-handle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    cursor: ew-resize;
+    z-index: 100;
+    touch-action: none;
+    user-select: none;
+}
+
+.vc-search-resize-handle::after {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: transparent;
+    transition: background-color 0.15s ease;
+}
+
+.vc-search-resize-handle:hover::after,
+.vc-search-resize-handle.vc-resizing::after {
+    background-color: var(--border-normal, var(--brand-500, #5865f2));
+}
+
+body.vc-search-resizing {
+    cursor: ew-resize !important;
+    user-select: none !important;
+}
+
+body.vc-search-resizing * {
+    user-select: none !important;
+    pointer-events: none !important;
+}
+
+body.vc-search-resizing .vc-search-resize-handle {
+    pointer-events: auto !important;
+}
+
+/* Ensure the search results container respects custom width */
+[class*="searchResultsWrap_"] {
+    position: relative !important;
+    box-sizing: border-box !important;
+    width: var(--vc-search-width, 418px) !important;
+    max-width: var(--vc-search-width, 418px) !important;
+    min-width: var(--vc-search-width, 418px) !important;
+    flex: 0 0 var(--vc-search-width, 418px) !important;
+}
+
+/* Allow Channel list and Friends list (DMs) to shrink below 264px without overflowing */
+[class*="sidebar_"] [class*="panels_"] {
+    min-width: 0 !important;
+    overflow: hidden !important;
+}
+
+[class*="sidebarList_"] {
+    min-width: 0 !important;
+}
